@@ -3,177 +3,276 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Resources – WEC-Pro</title>
-
-  <!-- Tailwind CSS required for nav.js styling -->
+  <title>Resources &amp; Publications | WEC-Pro — Horizon Europe MSCA</title>
+  <meta name="description" content="Download WEC-Pro WP1 and WP2 technical reports, the LFAM Marine Agenda, and peer-reviewed publications in Open Research Europe, Applied Ocean Research, EWTEC, and OMAE.">
+  <link rel="canonical" href="https://waveng.eu/resources.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="WEC-Pro (Grant 101206509)">
+  <meta property="og:title" content="Resources &amp; Publications | WEC-Pro">
+  <meta property="og:description" content="Open-access technical reports, deliverables, and peer-reviewed publications from the WEC-Pro Horizon Europe project.">
+  <meta property="og:url" content="https://waveng.eu/resources.html">
+  <meta property="og:image" content="https://waveng.eu/WEC-Pro_06.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: { colors: { primary: { 600: "#003399", 700: "#003399" } } },
-      },
-    };
-  </script>
-
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background-color: #f4f4f9;
-      color: #333;
-      margin: 0;
-      padding: 0;
-    }
-    .content-container {
-      max-width: 900px;
-      margin: 40px auto;
-      padding: 20px;
-      background-color: #fff;
-      box-shadow: 0 0 10px rgba(0,0,0,0.1);
-      border-radius: 8px;
-    }
-    h1.page-title {
-      font-size: 2em;
-      font-weight: bold;
-      color: #0f172a; /* slate-900 */
-      margin-bottom: 20px;
-      text-align: center;
-    }
-    p {
-      font-size: 1.1em;
-      line-height: 1.6;
-      margin-bottom: 20px;
-    }
-    /* Preserves standard list bullets and link formatting under Tailwind */
-    .content-container ul {
-      list-style-type: disc;
-      padding-left: 2.25rem;
-      margin-bottom: 1rem;
-    }
-    .content-container li {
-      margin-bottom: 0.5rem;
-    }
-    .content-container a {
-      color: #003399;
-      text-decoration: underline;
-    }
-    .content-container a:hover {
-      color: #001f5c;
-    }
-    /* Sticky header blur matching index.html */
-    .header-blur { 
-      background: rgba(255, 255, 255, 0.9); 
-      backdrop-filter: saturate(120%) blur(6px); 
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
 </head>
-<body class="min-h-screen flex flex-col">
-  <div id="root"></div>
+<body>
+  <div id="site-header"></div>
 
-  <!-- React, ReactDOM & Babel -->
-  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
-  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
-  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="site-container">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumbs">
+            <li><a href="./">Home</a></li>
+            <li class="breadcrumbs-sep">/</li>
+            <li>Resources</li>
+          </ol>
+        </nav>
+        <h1>Resources &amp; Open-Access Deliverables</h1>
+        <p class="page-hero-lead">
+          Main project deliverables, technical reports, peer-reviewed publications, and community calls. This repository is under continuous development and updated throughout the project timeline.
+        </p>
+      </div>
+    </section>
 
-  <!-- Navigation Component -->
-  <script src="nav.js"></script>
+    <section class="section-block">
+      <div class="site-container max-w-5xl space-y-12">
 
-  <script type="text/babel">
-    function App() {
-      return (
-        <div className="min-h-screen flex flex-col">
-          {/* Shared Navigation Header */}
-          <SiteHeader />
-          {/* Main Resources Content */}
-          <main className="flex-1">
-            <div className="content-container">
-              <h1 className="page-title">Resources</h1>
-              
-              <p><strong>Main Project Deliverables - page under continuous development, it will be updated in following months</strong></p>
-              <p><strong>--Project reports--</strong></p>
-              <ul>
-                <li>
-                  <a href="WEC-Pro_WP1_Report.pdf" target="_blank" rel="noopener noreferrer" title="WP1 Project Report v03.01 - Wave energy converter design for power absorption">
-                    WP1 Project Report v03.01 - Wave energy converter design for power absorption
-                  </a>{" "}
-                  <em>(This report might be updated throughout the project time)</em>
-                </li>
-              </ul>
-              <ul>
-                <li>
-                  <a href="WEC_Pro_WP2_report_02.pdf" target="_blank" rel="noopener noreferrer" title="WP2 Project Report v01.02 - Structural toolbox for LSAM incorporation">
-                    WP2 Project Report v01.02 - Structural toolbox for LSAM incorporation
-                  </a>{" "}
-                  <em>(NEW!)</em>{" "}
-                  <em>(This report might be updated throughout the project time)</em>
-                </li>
-              </ul>
+        <!-- Project Reports & Deliverables -->
+        <div>
+          <span class="section-eyebrow">Deliverables</span>
+          <h2 class="section-title">Project Reports &amp; Deliverables</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <article class="resource-card">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="tag-pill">PDF Report</span>
+                  <span class="text-xs font-semibold text-slate-500">v03.01</span>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 leading-snug mb-2">
+                  WP1 Project Report &ndash; Wave energy converter design for power absorption
+                </h3>
+                <p class="text-sm text-slate-600 mb-4">
+                  Outer-geometry optimization, Nemoh BEM modelling, and LFAM printability filtering. <em>(May be updated throughout the project.)</em>
+                </p>
+              </div>
+              <a
+                href="WEC-Pro_WP1_Report.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="WP1 Project Report v03.01 - Wave energy converter design for power absorption"
+                class="btn-primary w-full"
+              >
+                Open PDF &rarr;
+              </a>
+            </article>
 
-              <p><strong>--Other Project Deliverables--</strong></p>
-              <ul>
-                <li>
-                  <a href="WEC_Pro_Agenda.pdf" target="_blank" rel="noopener noreferrer" title="Large Format Additive Manufacturing for Marine Renewable Energy- Agenda 2026">
-                    Working document - 1st version of the LFAM Agenda on the application of LFAM for marine uses - WP2 Project Deliverable D2.1 Ver. 00.05
-                  </a>{" "}
-                  <em>(This document might be updated throughout the project time)</em>{" "}
-                </li>
-              </ul>
+            <article class="resource-card">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="tag-pill">PDF Report</span>
+                  <span class="px-2 py-0.5 text-xs font-bold uppercase tracking-wide rounded-full bg-amber-100 text-amber-800">NEW</span>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 leading-snug mb-2">
+                  WP2 Project Report v01.02 &ndash; Structural toolbox for LSAM incorporation
+                </h3>
+                <p class="text-sm text-slate-600 mb-4">
+                  Internal topology optimization, PP GF30 material specs, and FEM load-case verification. <em>(May be updated throughout the project.)</em>
+                </p>
+              </div>
+              <a
+                href="WEC_Pro_WP2_report_02.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="WP2 Project Report v01.02 - Structural toolbox for LSAM incorporation"
+                class="btn-primary w-full"
+              >
+                Open PDF &rarr;
+              </a>
+            </article>
 
-              <p><strong>--Publications--</strong></p>
-              <ul>
-                <li>
-                  <a href="https://ore.eu/ore/article/view/1621" target="_blank" rel="noopener noreferrer" title="Open Research Europe Publication">
-                    Large-Format Additive Manufacturing for Marine Renewable Energy: A Strategic R&I Agenda and Roadmap - Open Research Europe — <em>Latest Publication</em>
-                  </a>{" "}
-                  <em>(NEW!)</em>
-                </li>
-              </ul>
-              <ul>
-                <li>
-                  <a href="https://www.sciencedirect.com/science/article/pii/S0141118726002051" target="_blank" rel="noopener noreferrer" title="Toward scalable and sustainable manufacturing solutions—A review of Large-Format Additive Manufacturing for marine applications with recommended methods and materials">
-                    Applied Ocean Research Journal - Elsevier — <em>Toward scalable and sustainable manufacturing solutions—A review of Large-Format Additive Manufacturing for marine applications with recommended methods and materials</em>
-                  </a>{" "}
-                  <em>(NEW!)</em>
-                </li>
-              </ul>
-              <ul>
-                <li>
-                  <a href="https://www.researchgate.net/publication/395514057_Multi-Objective_Development_of_a_Point_Absorber_Wave_Energy_Converter_Using_Dynamic_Modelling" target="_blank" rel="noopener noreferrer" title="EWTEC conference paper: Multi-Objective Development of a Point Absorber Wave Energy Converter Using Dynamic Modelling">
-                    EWTEC conference paper — <em>Multi-Objective Development of a Point Absorber Wave Energy Converter Using Dynamic Modelling</em>
-                  </a>
-                </li>
-              </ul>
-              <ul>
-                <li>
-                  <a href="https://www.researchgate.net/publication/410999406_OPTIMIZATION_OF_THE_PENDULUM_WAVE_ENERGY_CONVERTER_WITH_SPLINE-BASED_HULL_SHAPE" target="_blank" rel="noopener noreferrer" title="OMAE 2026 conference paper: Optimization Of The Pendulum Wave Energy Converter With Spline-based Hull Shape">
-                    OMAE conference paper — <em>Optimization Of The Pendulum Wave Energy Converter With Spline-based Hull Shape</em>
-                  </a>{" "}
-                  <em>(NEW!)</em>
-                </li>
-              </ul>
-              
-              <p><strong>--Other Downloads--</strong></p>
-              <ul>
-                <li>will be uploaded soon</li>
-              </ul>
-
-              <p><strong>--Links to Additional Materials and More--</strong></p>
-              <ul>
-			  <li>
-                  <a href="https://www.mdpi.com/journal/jmse/special_issues/PGCK3GR1X4" target="_blank" rel="noopener noreferrer" title="Advances in Offshore Renewable Energy - Special Issue - Journal of Marine Science and Engineering">
-                    Special Issue - Journal of Marine Science and Engineering - Call for scientific papers on: <em>Advances in Offshore Renewable Energy: Scientific, Engineering, and Manufacturing Challenges Towards Technological Maturity</em>
-                  </a>{" "}
-                  <em>(NEW!)</em>
-                </li>
-                <li>will be uploaded soon</li>
-              </ul>
-            </div>
-          </main>
+            <article class="resource-card">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="tag-pill">PDF Deliverable</span>
+                  <span class="text-xs font-semibold text-slate-500">D2.1 v00.05</span>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 leading-snug mb-2">
+                  LFAM Marine Agenda &ndash; Working Document (Deliverable D2.1)
+                </h3>
+                <p class="text-sm text-slate-600 mb-4">
+                  1st version of the LFAM Agenda on the application of Large-Format Additive Manufacturing for marine uses. <em>(May be updated throughout the project.)</em>
+                </p>
+              </div>
+              <a
+                href="WEC_Pro_Agenda.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Large Format Additive Manufacturing for Marine Renewable Energy - Agenda 2026"
+                class="btn-primary w-full"
+              >
+                Open PDF &rarr;
+              </a>
+            </article>
+          </div>
         </div>
-      );
-    }
 
-    const root = ReactDOM.createRoot(document.getElementById("root"));
-    root.render(<App />);
-  </script>
+        <!-- Peer-Reviewed Publications -->
+        <div>
+          <span class="section-eyebrow">Scientific Output</span>
+          <h2 class="section-title">Peer-Reviewed Publications</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <article class="resource-card">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="tag-pill">Open Research Europe</span>
+                  <span class="px-2 py-0.5 text-xs font-bold uppercase tracking-wide rounded-full bg-amber-100 text-amber-800">NEW</span>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 leading-snug mb-2">
+                  Large-Format Additive Manufacturing for Marine Renewable Energy: A Strategic R&amp;I Agenda and Roadmap
+                </h3>
+                <p class="text-sm text-slate-600 mb-4">
+                  Latest open-access journal publication on Open Research Europe outlining the strategic R&amp;I roadmap for LFAM in marine renewables.
+                </p>
+              </div>
+              <a
+                href="https://ore.eu/ore/article/view/1621"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Open Research Europe Publication"
+                class="btn-outline w-full"
+              >
+                Read on Open Research Europe &nearr;
+              </a>
+            </article>
+
+            <article class="resource-card">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="tag-pill">Applied Ocean Research &middot; Elsevier</span>
+                  <span class="px-2 py-0.5 text-xs font-bold uppercase tracking-wide rounded-full bg-amber-100 text-amber-800">NEW</span>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 leading-snug mb-2">
+                  Toward scalable and sustainable manufacturing solutions&mdash;A review of Large-Format Additive Manufacturing for marine applications with recommended methods and materials
+                </h3>
+                <p class="text-sm text-slate-600 mb-4">
+                  Comprehensive review of LFAM processes, composite materials, and marine engineering recommendations published in Elsevier&rsquo;s <em>Applied Ocean Research</em>.
+                </p>
+              </div>
+              <a
+                href="https://www.sciencedirect.com/science/article/pii/S0141118726002051"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Toward scalable and sustainable manufacturing solutions—A review of Large-Format Additive Manufacturing for marine applications with recommended methods and materials"
+                class="btn-outline w-full"
+              >
+                Read on ScienceDirect &nearr;
+              </a>
+            </article>
+
+            <article class="resource-card">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="tag-pill">EWTEC 2025 Conference</span>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 leading-snug mb-2">
+                  Multi-Objective Development of a Point Absorber Wave Energy Converter Using Dynamic Modelling
+                </h3>
+                <p class="text-sm text-slate-600 mb-4">
+                  EWTEC conference paper detailing multi-objective dynamic modelling and optimization of the Point Absorber archetype.
+                </p>
+              </div>
+              <a
+                href="https://www.researchgate.net/publication/395514057_Multi-Objective_Development_of_a_Point_Absorber_Wave_Energy_Converter_Using_Dynamic_Modelling"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="EWTEC conference paper: Multi-Objective Development of a Point Absorber Wave Energy Converter Using Dynamic Modelling"
+                class="btn-outline w-full"
+              >
+                View on ResearchGate &nearr;
+              </a>
+            </article>
+
+            <article class="resource-card">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="tag-pill">OMAE 2026 Conference</span>
+                  <span class="px-2 py-0.5 text-xs font-bold uppercase tracking-wide rounded-full bg-amber-100 text-amber-800">NEW</span>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 leading-snug mb-2">
+                  Optimization Of The Pendulum Wave Energy Converter With Spline-based Hull Shape
+                </h3>
+                <p class="text-sm text-slate-600 mb-4">
+                  OMAE 2026 conference paper presenting spline-based hull parameterization for the offshore PeWEC device.
+                </p>
+              </div>
+              <a
+                href="https://www.researchgate.net/publication/410999406_OPTIMIZATION_OF_THE_PENDULUM_WAVE_ENERGY_CONVERTER_WITH_SPLINE-BASED_HULL_SHAPE"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="OMAE 2026 conference paper: Optimization Of The Pendulum Wave Energy Converter With Spline-based Hull Shape"
+                class="btn-outline w-full"
+              >
+                View on ResearchGate &nearr;
+              </a>
+            </article>
+          </div>
+        </div>
+
+        <!-- Editorial & Community Calls -->
+        <div>
+          <span class="section-eyebrow">Community &amp; Dissemination</span>
+          <h2 class="section-title">Editorial &amp; Community Calls</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <article class="resource-card">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="tag-pill">JMSE Special Issue</span>
+                  <span class="px-2 py-0.5 text-xs font-bold uppercase tracking-wide rounded-full bg-amber-100 text-amber-800">NEW</span>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 leading-snug mb-2">
+                  Advances in Offshore Renewable Energy: Scientific, Engineering, and Manufacturing Challenges Towards Technological Maturity
+                </h3>
+                <p class="text-sm text-slate-600 mb-4">
+                  Call for scientific papers in the <em>Journal of Marine Science and Engineering</em> (MDPI).
+                </p>
+              </div>
+              <a
+                href="https://www.mdpi.com/journal/jmse/special_issues/PGCK3GR1X4"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Advances in Offshore Renewable Energy - Special Issue - Journal of Marine Science and Engineering"
+                class="btn-secondary w-full"
+              >
+                View Call for Papers &nearr;
+              </a>
+            </article>
+
+            <article class="resource-card bg-slate-50">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="tag-pill">Open Datasets &amp; Tools</span>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 leading-snug mb-2">
+                  Other Downloads &amp; Benchmarking Datasets
+                </h3>
+                <p class="text-sm text-slate-600 mb-0">
+                  Open-source optimization scripts, structural toolboxes, and LSAM-WEC benchmarking datasets will be uploaded here as work packages progress.
+                </p>
+              </div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 mt-4">Will be uploaded soon</span>
+            </article>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
 </body>
 </html>

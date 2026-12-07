@@ -1,225 +1,149 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <title>WEC-Pro Project Site - Progressing Wave Energy Conversion via Large-Scale Additive Manufacturing</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WEC-Pro — Progressing Wave Energy Conversion via Large-Scale Additive Manufacturing | WEC-Pro — Horizon Europe MSCA</title>
+  <meta name="description" content="Horizon Europe MSCA Postdoctoral Fellowship (Grant 101206509) advancing wave energy converters through Large-Scale Additive Manufacturing, hydrodynamic optimization, and real-sea validation.">
+  <link rel="canonical" href="https://waveng.eu/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="WEC-Pro (Grant 101206509)">
+  <meta property="og:title" content="Progressing Wave Energy Conversion via Large-Scale Additive Manufacturing | WEC-Pro">
+  <meta property="og:description" content="Horizon Europe MSCA Postdoctoral Fellowship (Grant 101206509) advancing wave energy converters through Large-Scale Additive Manufacturing, hydrodynamic optimization, and real-sea validation.">
+  <meta property="og:url" content="https://waveng.eu/">
+  <meta property="og:image" content="https://waveng.eu/WEC-Pro_06.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <canvas id="waveCanvas" aria-hidden="true"></canvas>
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: { colors: { primary: { 600: "#003399", 700: "#003399" } } },
-        },
-      };
-    </script>
-    
-    <style>
-      html, body {
-        margin: 0; padding: 0; height: 100%;
-        overflow-x: hidden;
-        color: #0f172a; /* slate-900 */
-        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      }
-      /* Fixed background canvas behind content */
-      #waveCanvas {
-        position: fixed; inset: 0; z-index: -1; width: 100vw; height: 100vh;
-      }
-      /* Smooth collapsible panels (mobile menu) */
-      .collapsible { max-height: 0; overflow: hidden; transition: max-height 240ms ease; }
-      .collapsible.open { max-height: 320px; }
-      /* Slight blur under sticky header */
-      .header-blur { background: rgba(255,255,255,0.9); backdrop-filter: saturate(120%) blur(6px); }
-      
-      .carousel {
-        width: 500%;
-        overflow: hidden;
-      }
-      .carousel-track {
-        display: flex;
-        gap: 4rem; 
-        animation: scroll 20s linear infinite;
-      }
-      @keyframes scroll {
-        0% { transform: translateX(0); }
-        100% { transform: translateX(-50%); }
-      }
-    </style>
-  </head>
+  <div id="site-header"></div>
 
-  <body class="min-h-screen flex flex-col">
-    <div id="root"></div>
-
-    <canvas id="waveCanvas"></canvas>
-
-    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
-    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
-    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-    <script src="nav.js"></script>
-
-    <script type="text/babel">
-      /* --- Main App --- */
-      function App() {
-        return (
-          <div className="min-h-screen flex flex-col">
-            {/* Shared Header from nav.js */}
-            <SiteHeader />
-
-            {/* Main Content */}
-            <main className="flex-1">
-              
-              {/* --- HERO SECTION --- */}
-              <section className="relative">
-                <div className="max-w-7xl mx-auto px-4 py-12 md:py-20">
-                  {/* Flex Container: Stack column on mobile, Row on desktop */}
-                  <div className="flex flex-col md:flex-row items-center justify-center gap-10 md:gap-16">
-                    
-                    {/* 1. Text Content (Left) */}
-                    <div className="max-w-2xl text-center md:text-left">
-                      <h1 className="text-4xl md:text-6xl font-extrabold leading-tight">
-                        Welcome to <span className="text-primary-700">WEC-Pro</span>
-                      </h1>                   
-                      <p className="mt-6 text-xl md:text-2xl text-gray-700 leading-relaxed">
-                        Progressing Wave Energy Conversion via Large-Scale Additive Manufacturing 
-                      </p>
-                    </div>
-
-                    {/* 2. Image (Right) */}
-                    <div className="flex-shrink-0">
-                        <img 
-                          src="WEC-Pro_08.jpg" 
-                          alt="WEC-Pro Graphic" 
-                          /* Removed drop-shadow-xl */
-                          className="w-48 md:w-72 h-auto object-contain rounded-lg"
-                        />
-                    </div>
-
-                  </div>
-                </div>
-              </section>
-
-              {/* Info Cards */}
-              <section className="bg-white/50">
-                <div className="max-w-7xl mx-auto px-4 py-16 grid md:grid-cols-2 gap-8">
-                  <div className="p-6 bg-white rounded-xl shadow-sm">
-                    <h3 className="text-xl font-semibold">Project description</h3>
-                    <p className="mt-2 text-gray-600">
-                     WEC-Pro addresses critical barriers to ocean energy by utilizing Large-Scale Additive Manufacturing to enhance the design, production, and cost-efficiency of wave energy converters. The initiative develops advanced numerical modelling tools and open-source resources to reduce high development costs and overcome manufacturing complexities. By integrating industrial 3D printing, the project accelerates the transition of wave energy technology toward commercial scalability and sustainable growth.
-                    </p>
-                  </div>
-                  <div className="p-6 bg-white rounded-xl shadow-sm">
-                    <h3 className="text-xl font-semibold">Objectives</h3>
-                    <p className="mt-2 text-gray-600">
-                    <li><strong>Integrate LSAM for Cost-Efficiency:</strong> Streamline the design and production of wave energy converters using Large-Scale Additive Manufacturing (LSAM) to potentially reduce costs by up to 10 times.</li>
-                    <li><strong>Develop Integrated Modelling Tools:</strong> Create open-source tools and upgraded numerical models that incorporate LSAM parameters to optimize both power absorption and structural design.</li>
-                    <li><strong>Experimental Validation:</strong> Validate the improved designs by testing fully LSAM-produced models within a full operational environment.</li>
-                    </p>
-                  </div>
-                </div>
-              </section>
-            </main>
-            
-            {/* Footer */}
-            <footer className="mt-2 border-t bg-white/90 backdrop-blur">
-              <div className="max-w-7xl mx-auto px-4 py-2">
-                <p className="mt-3 text-gray-600">Acknowledgements</p>
-                <div className="carousel mt-4">
-                  <div className="carousel-track">
- <img src="Logo1.jpg" alt="Partner logo" className="h-16 w-auto object-contain" loading="lazy" />
-<img src="Logo2.jpg" alt="Partner logo" className="h-16 w-auto object-contain" loading="lazy" />
-<img src="Logo3.jpg" alt="Partner logo" className="h-16 w-auto object-contain" loading="lazy" />
-<img src="Logo4.jpg" alt="Partner logo" className="h-16 w-auto object-contain" loading="lazy" />
-{/* Duplicates */}
-<img src="Logo1.jpg" alt="Partner logo" className="h-16 w-auto object-contain" loading="lazy" />
-<img src="Logo2.jpg" alt="Partner logo" className="h-16 w-auto object-contain" loading="lazy" />
-<img src="Logo3.jpg" alt="Partner logo" className="h-16 w-auto object-contain" loading="lazy" />
-<img src="Logo4.jpg" alt="Partner logo" className="h-16 w-auto object-contain" loading="lazy" />
-{/* Duplicates */}
-<img src="Logo1.jpg" alt="Partner logo" className="h-16 w-auto object-contain" loading="lazy" />
-<img src="Logo2.jpg" alt="Partner logo" className="h-16 w-auto object-contain" loading="lazy" />
-<img src="Logo3.jpg" alt="Partner logo" className="h-16 w-auto object-contain" loading="lazy" />
-<img src="Logo4.jpg" alt="Partner logo" className="h-16 w-auto object-contain" loading="lazy" />
-{/* Duplicates */}
-<img src="Logo1.jpg" alt="Partner logo" className="h-16 w-auto object-contain" loading="lazy" />
-<img src="Logo2.jpg" alt="Partner logo" className="h-16 w-auto object-contain" loading="lazy" />
-<img src="Logo3.jpg" alt="Partner logo" className="h-16 w-auto object-contain" loading="lazy" />
-<img src="Logo4.jpg" alt="Partner logo" className="h-16 w-auto object-contain" loading="lazy" />
-{/* Duplicates */}
-<img src="Logo1.jpg" alt="Partner logo" className="h-16 w-auto object-contain" loading="lazy" />
-<img src="Logo2.jpg" alt="Partner logo" className="h-16 w-auto object-contain" loading="lazy" />
-<img src="Logo3.jpg" alt="Partner logo" className="h-16 w-auto object-contain" loading="lazy" />
-<img src="Logo4.jpg" alt="Partner logo" className="h-16 w-auto object-contain" loading="lazy" />
-                  </div>
-                </div>
-              </div>
-            </footer>
-
-            <footer style={{textAlign:'left', fontSize:'0.9em', marginTop:'20px', padding:'0 20px 20px 20px'}}>
-              <p>
-                © 2025-2027 WEC-Pro Project <br/>
-                This website does not use cookies for tracking or advertising. 
-                Only anonymous visit counts are collected for statistical purposes.
-                Views and opinions expressed in this website are those of the author(s) only.
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="home-hero">
+      <div class="site-container">
+        <div class="glass-hero">
+          <div class="flex flex-col md:flex-row items-center justify-between gap-8 md:gap-10">
+            <div class="flex-1 min-w-0">
+              <h1>Welcome to the <span class="text-[#003399]">WEC-Pro</span> Project</h1>
+              <p class="mt-2 text-lg md:text-xl font-semibold text-slate-800">
+                Progressing Wave Energy Conversion via Large-Scale Additive Manufacturing
               </p>
-            </footer>
+              <p class="mt-3">
+                WEC-Pro integrates Large-Scale Additive Manufacturing (LSAM) with multi-parametric hydrodynamic and structural optimization to advance the numerical design, fabrication, and experimental validation of wave energy converters.
+              </p>
+              <div class="mt-6 flex flex-wrap gap-3">
+                <a href="work-packages.html" class="btn-primary">
+                  Explore Work Packages
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+                <a href="abstract.html" class="btn-outline">
+                  Project Abstract
+                </a>
+              </div>
+            </div>
 
+            <div class="flex-shrink-0 flex justify-center md:justify-end">
+              <img
+                src="WEC-Pro_08.jpg"
+                alt="WEC-Pro 3D-printed wave energy converter concept"
+                class="hero-logo-blend w-48 md:w-60 lg:w-64 h-auto object-contain"
+              >
+            </div>
           </div>
-        );
-      }
+        </div>
+      </div>
+    </section>
 
-      const root = ReactDOM.createRoot(document.getElementById("root"));
-      root.render(<App />);
-    </script>
+    <!-- Project Description & Core Objectives -->
+    <section class="section-block glass-section">
+      <div class="site-container">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+          <article class="glass-card">
+            <span class="section-eyebrow">Project Overview</span>
+            <h2 class="section-title text-2xl">Project Description</h2>
+            <div class="prose-academic">
+              <p>
+                WEC-Pro addresses critical barriers to ocean energy by utilizing Large-Scale Additive Manufacturing to enhance the design, production, and cost-efficiency of wave energy converters.
+              </p>
+              <p>
+                The initiative develops advanced numerical modelling tools and open-source resources to reduce high development costs and overcome manufacturing complexities. By integrating large-scale 3D printing into the R&amp;D workflow, the project supports the technological maturation and sustainable advancement of wave energy conversion.
+              </p>
+            </div>
+          </article>
 
-    <script>
-      const canvas = document.getElementById("waveCanvas");
-      const ctx = canvas.getContext("2d");
+          <article class="glass-card">
+            <span class="section-eyebrow">Research Pillars</span>
+            <h2 class="section-title text-2xl">Core Objectives</h2>
+            <ul class="space-y-3 text-slate-700 list-disc pl-5 leading-relaxed">
+              <li>
+                <strong class="text-slate-900">Integrate LSAM into WEC R&amp;D:</strong> Adapt the design and fabrication of wave energy converters using Large-Scale Additive Manufacturing (LSAM) to substantially reduce prototyping and development costs (potentially up to 10 times).
+              </li>
+              <li>
+                <strong class="text-slate-900">Develop Integrated Modelling Tools:</strong> Create open-source tools and upgraded numerical models that incorporate LSAM parameters to optimize both power absorption and structural design.
+              </li>
+              <li>
+                <strong class="text-slate-900">Experimental Validation:</strong> Validate the improved designs by testing fully LSAM-produced models within a full operational environment.
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
 
-      function resizeCanvas() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-      }
-      resizeCanvas();
-      window.addEventListener("resize", resizeCanvas);
+    <!-- Quick Navigation Cards -->
+    <section class="section-block">
+      <div class="site-container">
+        <span class="section-eyebrow">Explore the Project</span>
+        <h2 class="section-title">Research, Policy Context &amp; Open Science</h2>
+        <p class="section-lead">
+          Follow the WEC-Pro pipeline from numerical hull optimization and structural engineering to European ocean-energy strategy and open-access deliverables.
+        </p>
 
-      const waves = [];
-      for (let i = 0; i < 5; i++) {
-        waves.push({
-          amplitude: 10 + Math.random() * 20,
-          frequency: 0.01 + Math.random() * 0.01,
-          phase: Math.random() * 2 * Math.PI,
-          speed: 0.02 + Math.random() * 0.02,
-          color: `rgba(10, 60, 100, ${0.1 + i * 0.1})`,
-        });
-      }
-      
-      let speedFactor = 0.2;
-      function draw() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        waves.forEach((wave) => {
-          wave.phase += wave.speed * speedFactor;
-          ctx.beginPath();
-          for (let x = 0; x < canvas.width; x++) {
-            const y = canvas.height / 2.1 + Math.sin(x * wave.frequency + wave.phase) * wave.amplitude;
-            ctx.lineTo(x, y);
-          }
-          ctx.strokeStyle = wave.color;
-          ctx.stroke();
-        });
-        requestAnimationFrame(draw);
-      }
-      draw();
-      
-      let lastMoveTime = Date.now();
-      document.addEventListener("mousemove", () => {
-        speedFactor = 1.0;
-        lastMoveTime = Date.now();
-      });
-      setInterval(() => {
-        if (Date.now() - lastMoveTime > 1000) speedFactor = 0.2;
-      }, 120);
-    </script>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="glass-card flex flex-col justify-between">
+            <div>
+              <span class="tag-pill">WP1 &ndash; WP3</span>
+              <h3 class="text-xl font-bold text-slate-900 mt-3 mb-2">Work Packages</h3>
+              <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                Outer-geometry BEM optimization (WP1), internal structural topology &amp; FEM toolbox (WP2), and full-scale LSAM prototype wave testing (WP3).
+              </p>
+            </div>
+            <a href="work-packages.html" class="btn-outline w-full">View Work Packages &rarr;</a>
+          </div>
 
-    <script data-goatcounter="https://wecpro.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
-  </body>
+          <div class="glass-card flex flex-col justify-between">
+            <div>
+              <span class="tag-pill">EU Strategy</span>
+              <h3 class="text-xl font-bold text-slate-900 mt-3 mb-2">EU Context</h3>
+              <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                How wave energy complements offshore wind and solar under REPowerEU, RED III (42.5% by 2030), and Europe&rsquo;s 40 GW ocean energy target by 2050.
+              </p>
+            </div>
+            <a href="context.html" class="btn-outline w-full">Read Policy Context &rarr;</a>
+          </div>
+
+          <div class="glass-card flex flex-col justify-between">
+            <div>
+              <span class="tag-pill">Open Access</span>
+              <h3 class="text-xl font-bold text-slate-900 mt-3 mb-2">Open-Access Resources</h3>
+              <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                Download official WP1 &amp; WP2 technical reports, the LFAM Marine Agenda, and peer-reviewed publications in Open Research Europe, Elsevier, EWTEC &amp; OMAE.
+              </p>
+            </div>
+            <a href="resources.html" class="btn-outline w-full">Browse Resources &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
 </html>

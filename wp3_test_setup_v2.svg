@@ -1,0 +1,575 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-labelledby="title desc">
+  <title id="title">WP3 Experimental Setup Schematic — Nearshore LFAM Point Absorber Validation</title>
+  <desc id="desc">2.5D engineering schematic showing a sloping nearshore seabed, propagating incident waves, upstream non-contact ultrasonic wave elevation probe mounted above the water surface, seabed-mounted steel portal supporting structure, LFAM 3D-printed PP GF30 Spline 282 point absorber buoy (1.0 m diameter, 0.75 m draft), and central square vertical heave guide bar with PTO collar and sensors.</desc>
+
+  <defs>
+    <!-- Engineering Drawing Grid Pattern -->
+    <pattern id="minorGrid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#E2E8F0" stroke-width="0.6" opacity="0.55"/>
+    </pattern>
+    <pattern id="majorGrid" width="120" height="120" patternUnits="userSpaceOnUse">
+      <rect width="120" height="120" fill="url(#minorGrid)"/>
+      <path d="M 120 0 L 0 0 0 120" fill="none" stroke="#CBD5E1" stroke-width="0.9" opacity="0.55"/>
+    </pattern>
+
+    <!-- Seabed Geological Hatch Pattern -->
+    <pattern id="seabedHatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#7C4A22" stroke-width="1.2" opacity="0.28"/>
+    </pattern>
+
+    <!-- Seabed Gradients -->
+    <linearGradient id="seabedTopGrad" x1="0%" y1="0%" x2="100%" y2="40%">
+      <stop offset="0%" stop-color="#E7C6A2"/>
+      <stop offset="55%" stop-color="#DFB68A"/>
+      <stop offset="100%" stop-color="#D4A373"/>
+    </linearGradient>
+    <linearGradient id="seabedFrontGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#C69160"/>
+      <stop offset="100%" stop-color="#A67245"/>
+    </linearGradient>
+    <linearGradient id="seabedSideGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B17D4E"/>
+      <stop offset="100%" stop-color="#8C5D34"/>
+    </linearGradient>
+
+    <!-- Water Column Gradients -->
+    <linearGradient id="waterTopGrad" x1="0%" y1="0%" x2="100%" y2="25%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.24"/>
+      <stop offset="50%" stop-color="#0EA5E9" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0284C7" stop-opacity="0.24"/>
+    </linearGradient>
+    <linearGradient id="waterFrontGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28"/>
+      <stop offset="45%" stop-color="#0EA5E9" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0369A1" stop-opacity="0.30"/>
+    </linearGradient>
+    <linearGradient id="waterSideGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284C7" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#075985" stop-opacity="0.32"/>
+    </linearGradient>
+
+    <!-- Incident Wave Direction Arrow Gradient -->
+    <linearGradient id="waveArrowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+
+    <!-- Steel Portal Structure Gradients -->
+    <linearGradient id="steelColGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="40%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="steelBeamGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="45%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+
+    <!-- LFAM Buoy (Spline 282) Marine Orange/Amber 3D Shading -->
+    <linearGradient id="buoyHullGrad" x1="15%" y1="10%" x2="88%" y2="75%">
+      <stop offset="0%" stop-color="#FDBA74"/>
+      <stop offset="28%" stop-color="#FB923C"/>
+      <stop offset="65%" stop-color="#EA580C"/>
+      <stop offset="100%" stop-color="#9A3412"/>
+    </linearGradient>
+    <linearGradient id="buoyDeckGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FED7AA"/>
+      <stop offset="100%" stop-color="#F97316"/>
+    </linearGradient>
+
+    <!-- Square Guide Bar Anodized Gold/Amber Shading -->
+    <linearGradient id="guideLeftGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="100%" stop-color="#EAB308"/>
+    </linearGradient>
+    <linearGradient id="guideRightGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#CA8A04"/>
+      <stop offset="100%" stop-color="#A16207"/>
+    </linearGradient>
+
+    <!-- Collar / PTO Housing Metallic Shading -->
+    <linearGradient id="collarFrontGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#CBD5E1"/>
+      <stop offset="50%" stop-color="#94A3B8"/>
+      <stop offset="100%" stop-color="#64748B"/>
+    </linearGradient>
+
+    <!-- Clip Path for LFAM 3D-Printed Layer Lines on Buoy -->
+    <clipPath id="buoyClip">
+      <path d="M 596 326
+               C 583 331, 578 342, 578 352
+               C 578 369, 594 383, 608 394
+               C 618 403, 624 416, 628 428
+               L 636 428
+               C 640 416, 646 403, 656 394
+               C 670 383, 686 369, 686 352
+               C 686 342, 681 331, 668 326
+               Z"/>
+    </clipPath>
+
+    <!-- Clip Path for Submerged Buoy Water Tint -->
+    <clipPath id="buoySubmergedClip">
+      <rect x="570" y="352" width="124" height="84"/>
+    </clipPath>
+
+    <!-- Crisp Arrowhead Markers -->
+    <marker id="dimArrowStart" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 9 1.5 L 1.5 5 L 9 8.5 Z" fill="#334155"/>
+    </marker>
+    <marker id="dimArrowEnd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 Z" fill="#334155"/>
+    </marker>
+    <marker id="heaveArrowUp" viewBox="0 0 10 10" refX="5" refY="2" markerWidth="7" markerHeight="7" orient="0">
+      <path d="M 1.5 8.5 L 5 1.5 L 8.5 8.5 Z" fill="#DC2626"/>
+    </marker>
+    <marker id="heaveArrowDown" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="7" markerHeight="7" orient="0">
+      <path d="M 1.5 1.5 L 5 8.5 L 8.5 1.5 Z" fill="#DC2626"/>
+    </marker>
+
+    <!-- Soft Shadow Filter -->
+    <filter id="softShadow" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <style>
+    .title-main { font-family: 'Inter', system-ui, -apple-system, sans-serif; font-size: 19.5px; font-weight: 700; fill: #0F172A; letter-spacing: -0.2px; }
+    .title-sub  { font-family: 'Inter', system-ui, -apple-system, sans-serif; font-size: 12px; font-weight: 500; fill: #475569; }
+    .stamp-top  { font-family: 'Inter', system-ui, -apple-system, sans-serif; font-size: 10px; font-weight: 700; fill: #0369A1; letter-spacing: 0.7px; }
+    .stamp-bot  { font-family: 'Inter', system-ui, -apple-system, sans-serif; font-size: 10px; font-weight: 500; fill: #475569; }
+    .callout-h  { font-family: 'Inter', system-ui, -apple-system, sans-serif; font-size: 13.5px; font-weight: 700; fill: #0F172A; }
+    .callout-s  { font-family: 'Inter', system-ui, -apple-system, sans-serif; font-size: 11.2px; font-weight: 500; fill: #475569; }
+    .wave-h     { font-family: 'Inter', system-ui, -apple-system, sans-serif; font-size: 13.5px; font-weight: 700; fill: #0369A1; }
+    .dim-txt    { font-family: 'Inter', system-ui, -apple-system, sans-serif; font-size: 11.5px; font-weight: 700; fill: #1E293B; paint-order: stroke; stroke: #FFFFFF; stroke-width: 3.2px; stroke-linejoin: round; }
+    .heave-txt  { font-family: 'Inter', system-ui, -apple-system, sans-serif; font-size: 12px; font-weight: 700; fill: #DC2626; paint-order: stroke; stroke: #FFFFFF; stroke-width: 3px; stroke-linejoin: round; }
+    .zone-txt   { font-family: 'Inter', system-ui, -apple-system, sans-serif; font-size: 10px; font-weight: 700; fill: #64748B; letter-spacing: 0.8px; }
+    .mwl-txt    { font-family: 'Inter', system-ui, -apple-system, sans-serif; font-size: 10px; font-weight: 600; fill: #0369A1; paint-order: stroke; stroke: #FFFFFF; stroke-width: 2.5px; }
+  </style>
+
+  <!-- Outer Canvas & Engineering Frame -->
+  <rect x="0" y="0" width="1200" height="720" fill="#F1F5F9"/>
+  <rect x="16" y="16" width="1168" height="688" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- Subtle Technical Grid inside Drawing Area -->
+  <rect x="17" y="85" width="1166" height="618" rx="0" fill="url(#majorGrid)"/>
+
+  <!-- Header Title Block -->
+  <g id="header">
+    <path d="M 16 84 L 1184 84" stroke="#E2E8F0" stroke-width="1.5"/>
+    <rect x="34" y="31" width="5" height="38" rx="2.5" fill="#0284C7"/>
+    <text x="49" y="49" class="title-main">WP3 Experimental Setup Schematic — Nearshore LFAM Point Absorber Validation</text>
+    <text x="49" y="67" class="title-sub">2.5D hydrodynamic test section · Axisymmetric Spline 282 buoy (10 mm PP GF30) · 1-DOF heave-constrained PTO</text>
+
+    <!-- Engineering Metadata Stamp -->
+    <rect x="954" y="29" width="212" height="42" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="966" y="46" class="stamp-top">WEC-PRO · WP3 TEST RIG</text>
+    <text x="966" y="62" class="stamp-bot">DOF: Vertical Heave (z) · 1-DOF</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- LAYER 1: SLOPING NEARSHORE SEABED (3D SLAB + HATCHED CUTAWAY)         -->
+  <!-- ===================================================================== -->
+  <g id="seabed">
+    <!-- Seabed Top Plane: FL(90,565) FR(950,615) BR(1140,501) BL(280,451) -->
+    <polygon points="90,565 950,615 1140,501 280,451" fill="url(#seabedTopGrad)" stroke="#B07D4F" stroke-width="1.2"/>
+
+    <!-- Subtle Bathymetry / Iso-depth Lines on Seabed -->
+    <line x1="262" y1="575" x2="452" y2="461" stroke="#B07D4F" stroke-width="0.8" stroke-dasharray="4 4" opacity="0.45"/>
+    <line x1="520" y1="590" x2="710" y2="476" stroke="#B07D4F" stroke-width="0.8" stroke-dasharray="4 4" opacity="0.45"/>
+    <line x1="778" y1="605" x2="968" y2="491" stroke="#B07D4F" stroke-width="0.8" stroke-dasharray="4 4" opacity="0.45"/>
+
+    <!-- Front Cutaway Face (42px thick geological slab) -->
+    <polygon points="90,565 950,615 950,657 90,607" fill="url(#seabedFrontGrad)" stroke="#8C5D34" stroke-width="1.2"/>
+    <polygon points="90,565 950,615 950,657 90,607" fill="url(#seabedHatch)"/>
+
+    <!-- Right (Nearshore) Cutaway Face -->
+    <polygon points="950,615 1140,501 1140,543 950,657" fill="url(#seabedSideGrad)" stroke="#7C4A22" stroke-width="1.2"/>
+    <polygon points="950,615 1140,501 1140,543 950,657" fill="url(#seabedHatch)"/>
+
+    <!-- Seabed Orientation & Slope Labels -->
+    <text x="96" y="628" class="zone-txt">OFFSHORE (DEEPER)</text>
+    <text x="790" y="676" class="zone-txt">NEARSHORE (SHOALING SEABED)</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- LAYER 2: BACK WATER WALL & TOP PROPAGATING WAVE SURFACE               -->
+  <!-- ===================================================================== -->
+  <g id="water-back">
+    <!-- Back Water Wall (from back wave curve down to back seabed edge BL->BR) -->
+    <path d="M 280 231
+             C 305 224, 330 223, 355 231
+             C 385 241, 415 264, 445 264
+             C 475 264, 505 251, 535 257
+             C 565 263, 595 289, 625 289
+             C 655 289, 685 275, 715 281
+             C 745 287, 775 315, 805 315
+             C 835 315, 865 300, 895 306
+             C 925 312, 952 341, 980 341
+             C 1008 341, 1034 323, 1060 328
+             C 1088 334, 1114 352, 1140 355
+             L 1140 501 L 280 451 Z"
+          fill="#0EA5E9" fill-opacity="0.09" stroke="none"/>
+
+    <!-- Back Wave Surface Edge Line -->
+    <path d="M 280 231
+             C 305 224, 330 223, 355 231
+             C 385 241, 415 264, 445 264
+             C 475 264, 505 251, 535 257
+             C 565 263, 595 289, 625 289
+             C 655 289, 685 275, 715 281
+             C 745 287, 775 315, 805 315
+             C 835 315, 865 300, 895 306
+             C 925 312, 952 341, 980 341
+             C 1008 341, 1034 323, 1060 328
+             C 1088 334, 1114 352, 1140 355"
+          fill="none" stroke="#0284C7" stroke-width="1.3" opacity="0.55"/>
+
+    <!-- 3D Top Water Surface Ribbon (between Back Wave and Front Wave) -->
+    <path d="M 90 345
+             C 115 338, 140 337, 165 345
+             C 195 355, 225 378, 255 378
+             C 285 378, 315 365, 345 371
+             C 375 377, 405 403, 435 403
+             C 465 403, 495 389, 525 395
+             C 555 401, 585 429, 615 429
+             C 645 429, 675 414, 705 420
+             C 735 426, 762 455, 790 455
+             C 818 455, 844 437, 870 442
+             C 898 448, 924 466, 950 469
+             L 1140 355
+             C 1114 352, 1088 334, 1060 328
+             C 1034 323, 1008 341, 980 341
+             C 952 341, 925 312, 895 306
+             C 865 300, 835 315, 805 315
+             C 775 315, 745 287, 715 281
+             C 685 275, 655 289, 625 289
+             C 595 289, 565 263, 535 257
+             C 505 251, 475 264, 445 264
+             C 415 264, 385 241, 355 231
+             C 330 223, 305 224, 280 231
+             Z"
+          fill="url(#waterTopGrad)"/>
+
+    <!-- Subtle Transverse Wave-Crest Lines across Top Water Surface -->
+    <line x1="165" y1="345" x2="355" y2="231" stroke="#FFFFFF" stroke-width="1.2" opacity="0.55"/>
+    <line x1="345" y1="371" x2="535" y2="257" stroke="#FFFFFF" stroke-width="1.2" opacity="0.50"/>
+    <line x1="525" y1="395" x2="715" y2="281" stroke="#FFFFFF" stroke-width="1.2" opacity="0.45"/>
+    <line x1="705" y1="420" x2="895" y2="306" stroke="#FFFFFF" stroke-width="1.2" opacity="0.50"/>
+    <line x1="870" y1="442" x2="1060" y2="328" stroke="#FFFFFF" stroke-width="1.2" opacity="0.55"/>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- LAYER 3: UPSTREAM ULTRASONIC WAVE PROBE (non-contact, above water)    -->
+  <!-- ===================================================================== -->
+  <g id="wave-probe">
+    <!-- Offset Seabed-Mounted Support Mast (dark steel, x = 348, base y = 517) -->
+    <ellipse cx="348" cy="517" rx="13" ry="5.2" fill="#475569" stroke="#1E293B" stroke-width="1.1"/>
+    <ellipse cx="348" cy="515.8" rx="8.5" ry="3.2" fill="#94A3B8"/>
+    <rect x="345" y="216" width="6" height="300" fill="url(#steelColGrad)" stroke="#0F172A" stroke-width="0.9"/>
+    <line x1="346.5" y1="218" x2="346.5" y2="514" stroke="#64748B" stroke-width="0.8" opacity="0.5"/>
+    <!-- Subtle Waterline Ring on Support Mast -->
+    <ellipse cx="348" cy="318" rx="9" ry="3" fill="none" stroke="#0284C7" stroke-width="1" opacity="0.65"/>
+
+    <!-- Horizontal Cantilever Arm Extending Over Open Water -->
+    <polygon points="351,222 365,222 351,236" fill="#334155" stroke="#0F172A" stroke-width="0.8"/>
+    <rect x="344" y="216" width="58" height="6" rx="1.5" fill="url(#steelBeamGrad)" stroke="#0F172A" stroke-width="0.9"/>
+
+    <!-- Ultrasonic Probe Mounting Collar & Sensor Housing (x = 391, clearly above water) -->
+    <rect x="387.5" y="222" width="7" height="12" rx="1" fill="#475569" stroke="#1E293B" stroke-width="0.9"/>
+    <rect x="381" y="234" width="20" height="30" rx="3" fill="#1E293B" stroke="#0F172A" stroke-width="1.1"/>
+    <!-- Green Ultrasonic Sensor Accent Band & Status LED -->
+    <rect x="383" y="238" width="16" height="6" rx="1.2" fill="#16A34A"/>
+    <circle cx="391" cy="252" r="2.2" fill="#4ADE80"/>
+    <!-- Downward-Facing Ultrasonic Transducer Face (outside water, y = 264..273) -->
+    <polygon points="383,264 399,264 396,273 386,273" fill="#94A3B8" stroke="#334155" stroke-width="1"/>
+    <ellipse cx="391" cy="273" rx="5" ry="1.8" fill="#16A34A" stroke="#14532D" stroke-width="0.8"/>
+
+    <!-- Non-Contact Ultrasonic Acoustic Beam & Pulse Arcs to Water Surface (y = 322) -->
+    <polygon points="386,275 396,275 408,322 374,322" fill="#22C55E" fill-opacity="0.11"/>
+    <line x1="386" y1="275" x2="374" y2="322" stroke="#16A34A" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.55"/>
+    <line x1="396" y1="275" x2="408" y2="322" stroke="#16A34A" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.55"/>
+    <path d="M 384 285 Q 391 290 398 285" fill="none" stroke="#16A34A" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/>
+    <path d="M 380 297 Q 391 303 402 297" fill="none" stroke="#16A34A" stroke-width="1.6" stroke-linecap="round" opacity="0.72"/>
+    <path d="M 376 309 Q 391 316 406 309" fill="none" stroke="#16A34A" stroke-width="1.5" stroke-linecap="round" opacity="0.52"/>
+
+    <!-- Acoustic Measurement Footprint on Water Surface (no submerged rods) -->
+    <ellipse cx="391" cy="322" rx="13" ry="3.8" fill="#22C55E" fill-opacity="0.12" stroke="#16A34A" stroke-width="1.1" stroke-dasharray="3 2.5" opacity="0.8"/>
+    <ellipse cx="391" cy="322" rx="20" ry="5.8" fill="none" stroke="#38BDF8" stroke-width="0.9" opacity="0.45"/>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- LAYER 4: SUPPORTING PORTAL STRUCTURE — BACK LEG (behind buoy)         -->
+  <!-- ===================================================================== -->
+  <g id="portal-back-leg">
+    <!-- Bolted Seabed Footplate (Back Leg at 700, 493) -->
+    <polygon points="679,493 700,483 721,493 700,503" fill="#475569" stroke="#0F172A" stroke-width="1.2"/>
+    <circle cx="688" cy="493" r="1.8" fill="#CBD5E1"/>
+    <circle cx="712" cy="493" r="1.8" fill="#CBD5E1"/>
+    <circle cx="700" cy="487" r="1.8" fill="#CBD5E1"/>
+    <circle cx="700" cy="499" r="1.8" fill="#CBD5E1"/>
+
+    <!-- Back Vertical Steel Column -->
+    <rect x="694" y="225" width="12" height="268" fill="url(#steelColGrad)" stroke="#0F172A" stroke-width="1"/>
+    <line x1="696.5" y1="227" x2="696.5" y2="491" stroke="#64748B" stroke-width="1" opacity="0.5"/>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- LAYER 5: LFAM POINT ABSORBER WEC MODEL (SPLINE 282) + GUIDE BAR       -->
+  <!-- ===================================================================== -->
+  <g id="wec-model">
+    <!-- Subtle Shadow on Seabed Directly Below Buoy -->
+    <ellipse cx="632" cy="534" rx="44" ry="15" fill="#7C4A22" opacity="0.18"/>
+
+    <!-- Central Square Vertical Guide Bar (Lower Portion rising from buoy slot) -->
+    <g id="guide-bar-lower">
+      <rect x="626" y="276" width="6" height="54" fill="url(#guideLeftGrad)" stroke="#854D0E" stroke-width="0.9"/>
+      <rect x="632" y="276" width="6" height="54" fill="url(#guideRightGrad)" stroke="#854D0E" stroke-width="0.9"/>
+    </g>
+
+    <!-- Spline 282 Axisymmetric Buoy Outer Hull (Ø 1.0 m = 108px, 0.25 m freeboard, 0.75 m tapered keel) -->
+    <path id="buoy-hull"
+          d="M 596 326
+             C 583 331, 578 342, 578 352
+             C 578 369, 594 383, 608 394
+             C 618 403, 624 416, 628 428
+             L 636 428
+             C 640 416, 646 403, 656 394
+             C 670 383, 686 369, 686 352
+             C 686 342, 681 331, 668 326
+             Z"
+          fill="url(#buoyHullGrad)" stroke="#9A3412" stroke-width="1.5" filter="url(#softShadow)"/>
+
+    <!-- Subtle LFAM 10 mm PP GF30 Horizontal 3D-Printed Layer Lines -->
+    <g clip-path="url(#buoyClip)" opacity="0.34">
+      <path d="M 574 334 Q 632 343 690 334" fill="none" stroke="#7C2D12" stroke-width="0.8"/>
+      <path d="M 574 341 Q 632 351 690 341" fill="none" stroke="#7C2D12" stroke-width="0.8"/>
+      <path d="M 574 348 Q 632 358 690 348" fill="none" stroke="#7C2D12" stroke-width="0.8"/>
+      <path d="M 574 355 Q 632 365 690 355" fill="none" stroke="#7C2D12" stroke-width="0.8"/>
+      <path d="M 574 362 Q 632 372 690 362" fill="none" stroke="#7C2D12" stroke-width="0.8"/>
+      <path d="M 574 369 Q 632 378 690 369" fill="none" stroke="#7C2D12" stroke-width="0.8"/>
+      <path d="M 574 376 Q 632 385 690 376" fill="none" stroke="#7C2D12" stroke-width="0.8"/>
+      <path d="M 574 383 Q 632 391 690 383" fill="none" stroke="#7C2D12" stroke-width="0.8"/>
+      <path d="M 580 390 Q 632 397 684 390" fill="none" stroke="#7C2D12" stroke-width="0.8"/>
+      <path d="M 594 398 Q 632 404 670 398" fill="none" stroke="#7C2D12" stroke-width="0.8"/>
+      <path d="M 606 406 Q 632 411 658 406" fill="none" stroke="#7C2D12" stroke-width="0.8"/>
+      <path d="M 616 414 Q 632 418 648 414" fill="none" stroke="#7C2D12" stroke-width="0.8"/>
+      <path d="M 622 422 Q 632 425 642 422" fill="none" stroke="#7C2D12" stroke-width="0.8"/>
+    </g>
+
+    <!-- Subtle Internal Central Square Sleeve Ghost Lines (from wp2_internal_structure.png) -->
+    <g clip-path="url(#buoyClip)" opacity="0.30">
+      <line x1="626" y1="330" x2="626" y2="416" stroke="#431407" stroke-width="0.9" stroke-dasharray="3 2.5"/>
+      <line x1="638" y1="330" x2="638" y2="416" stroke="#431407" stroke-width="0.9" stroke-dasharray="3 2.5"/>
+    </g>
+
+    <!-- Specular Highlight on Buoy Upper-Left Shoulder -->
+    <path d="M 592 335 C 587 342, 586 353, 591 364" fill="none" stroke="#FFEDD5" stroke-width="2.6" stroke-linecap="round" opacity="0.55"/>
+
+    <!-- Subtle Ocean Water Tint Over Submerged Portion of Buoy (below y=352) -->
+    <g clip-path="url(#buoySubmergedClip)">
+      <path d="M 596 326
+               C 583 331, 578 342, 578 352
+               C 578 369, 594 383, 608 394
+               C 618 403, 624 416, 628 428
+               L 636 428
+               C 640 416, 646 403, 656 394
+               C 670 383, 686 369, 686 352
+               C 686 342, 681 331, 668 326
+               Z"
+            fill="#0284C7" fill-opacity="0.22"/>
+    </g>
+
+    <!-- Waterline Meniscus Curve Wrapping Around Buoy Hull at y=352 -->
+    <path d="M 578 352 Q 632 367 686 352" fill="none" stroke="#E0F2FE" stroke-width="2.2" opacity="0.9"/>
+    <path d="M 578 352 Q 632 367 686 352" fill="none" stroke="#0284C7" stroke-width="1.1" stroke-dasharray="5 3" opacity="0.85"/>
+
+    <!-- Flat Circular Top Deck with 4 Circular Ports & Central Square Slot -->
+    <ellipse cx="632" cy="326" rx="36" ry="11.5" fill="url(#buoyDeckGrad)" stroke="#9A3412" stroke-width="1.3"/>
+    <!-- 4 Circular Inspection/Ballast Ports (matching wp2_internal_structure.png) -->
+    <ellipse cx="611" cy="326" rx="7.2" ry="2.8" fill="#7C2D12" fill-opacity="0.45" stroke="#9A3412" stroke-width="0.9"/>
+    <ellipse cx="653" cy="326" rx="7.2" ry="2.8" fill="#7C2D12" fill-opacity="0.45" stroke="#9A3412" stroke-width="0.9"/>
+    <ellipse cx="632" cy="319.5" rx="6.8" ry="2.3" fill="#7C2D12" fill-opacity="0.45" stroke="#9A3412" stroke-width="0.9"/>
+    <ellipse cx="632" cy="332.5" rx="6.8" ry="2.3" fill="#7C2D12" fill-opacity="0.45" stroke="#9A3412" stroke-width="0.9"/>
+    <!-- Central Square Heave-Constraining Slot Rim -->
+    <polygon points="625,326 632,322.5 639,326 632,329.5" fill="#431407" stroke="#FDE047" stroke-width="0.8"/>
+
+    <!-- Guide Bar Re-drawn Cleanly Emerging Out of Central Square Slot -->
+    <rect x="626" y="276" width="6" height="50" fill="url(#guideLeftGrad)" stroke="#854D0E" stroke-width="0.9"/>
+    <rect x="632" y="276" width="6" height="50" fill="url(#guideRightGrad)" stroke="#854D0E" stroke-width="0.9"/>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- LAYER 6: PORTAL FRONT LEG, CROSSBEAM & GUIDE COLLAR / PTO ASSEMBLY    -->
+  <!-- ===================================================================== -->
+  <g id="portal-front-and-beam">
+    <!-- Bolted Seabed Footplate (Front Leg at 564, 575) -->
+    <polygon points="543,575 564,565 585,575 564,585" fill="#475569" stroke="#0F172A" stroke-width="1.2"/>
+    <circle cx="552" cy="575" r="1.8" fill="#CBD5E1"/>
+    <circle cx="576" cy="575" r="1.8" fill="#CBD5E1"/>
+    <circle cx="564" cy="569" r="1.8" fill="#CBD5E1"/>
+    <circle cx="564" cy="581" r="1.8" fill="#CBD5E1"/>
+
+    <!-- Front Vertical Steel Column -->
+    <rect x="558" y="307" width="12" height="268" fill="url(#steelColGrad)" stroke="#0F172A" stroke-width="1"/>
+    <line x1="560.5" y1="309" x2="560.5" y2="573" stroke="#64748B" stroke-width="1" opacity="0.5"/>
+
+    <!-- Corner Structural Gusset Plates -->
+    <polygon points="570,317 588,306 570,334" fill="#334155" stroke="#0F172A" stroke-width="0.9"/>
+    <polygon points="694,242 676,253 694,260" fill="#334155" stroke="#0F172A" stroke-width="0.9"/>
+
+    <!-- Rigid Horizontal Portal Crossbeam (connecting (558,307) to (706,225)) -->
+    <polygon points="556,307 706,217 706,232 556,322" fill="url(#steelBeamGrad)" stroke="#0F172A" stroke-width="1.1"/>
+    <!-- Top Flange Highlight of Crossbeam -->
+    <polygon points="556,307 706,217 712,220 562,310" fill="#64748B" stroke="#1E293B" stroke-width="0.8"/>
+
+    <!-- Upper Square Guide Bar (extending above the collar, y = 190..256) -->
+    <rect x="626" y="192" width="6" height="64" fill="url(#guideLeftGrad)" stroke="#854D0E" stroke-width="0.9"/>
+    <rect x="632" y="192" width="6" height="64" fill="url(#guideRightGrad)" stroke="#854D0E" stroke-width="0.9"/>
+    <!-- Isometric Square Cap on Top of Guide Bar -->
+    <polygon points="626,192 632,188.5 638,192 632,195.5" fill="#FEF08A" stroke="#854D0E" stroke-width="0.9"/>
+
+    <!-- Crossbeam Guide Collar / PTO & Sensor Housing Assembly (centered at 632, 266) -->
+    <g id="pto-collar" filter="url(#softShadow)">
+      <!-- Main Machined Collar Block -->
+      <rect x="610" y="253" width="44" height="27" rx="3" fill="url(#collarFrontGrad)" stroke="#334155" stroke-width="1.3"/>
+      <!-- Top Metallic Bevel -->
+      <polygon points="610,253 618,247 662,247 654,253" fill="#E2E8F0" stroke="#475569" stroke-width="1"/>
+      <!-- Right Side Face + Optical Encoder / Load Cell Module -->
+      <polygon points="654,253 662,247 662,274 654,280" fill="#64748B" stroke="#334155" stroke-width="1"/>
+      <!-- Linear Bearing Sleeve Ring around Guide Bar -->
+      <rect x="622" y="245" width="20" height="7" rx="1.5" fill="#475569" stroke="#1E293B" stroke-width="1"/>
+      <!-- Mounting Bolts & Sensor Indicator LED -->
+      <circle cx="617" cy="260" r="2" fill="#334155"/>
+      <circle cx="647" cy="260" r="2" fill="#334155"/>
+      <circle cx="617" cy="273" r="2" fill="#334155"/>
+      <circle cx="647" cy="273" r="2" fill="#334155"/>
+      <rect x="625" y="261" width="14" height="10" rx="1.5" fill="#1E293B"/>
+      <circle cx="632" cy="266" r="2.2" fill="#38BDF8"/>
+    </g>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- LAYER 7: FRONT WATER COLUMN CUTAWAY FACE & PROPAGATING WAVE PROFILE   -->
+  <!-- ===================================================================== -->
+  <g id="water-front">
+    <!-- Front Translucent Water Volume -->
+    <path d="M 90 345
+             C 115 338, 140 337, 165 345
+             C 195 355, 225 378, 255 378
+             C 285 378, 315 365, 345 371
+             C 375 377, 405 403, 435 403
+             C 465 403, 495 389, 525 395
+             C 555 401, 585 429, 615 429
+             C 645 429, 675 414, 705 420
+             C 735 426, 762 455, 790 455
+             C 818 455, 844 437, 870 442
+             C 898 448, 924 466, 950 469
+             L 950 615 L 90 565 Z"
+          fill="url(#waterFrontGrad)"/>
+
+    <!-- Right-Side Translucent Water Volume -->
+    <polygon points="950,469 1140,355 1140,501 950,615" fill="url(#waterSideGrad)"/>
+
+    <!-- Mean Water Level (MWL) Dashed Reference Line on Front Cutaway -->
+    <line x1="90" y1="350" x2="950" y2="470" stroke="#0369A1" stroke-width="1" stroke-dasharray="6 5" opacity="0.55"/>
+    <text x="102" y="370" class="mwl-txt">MWL</text>
+
+    <!-- Crisp Front Wave Free-Surface Profile Stroke -->
+    <path d="M 90 345
+             C 115 338, 140 337, 165 345
+             C 195 355, 225 378, 255 378
+             C 285 378, 315 365, 345 371
+             C 375 377, 405 403, 435 403
+             C 465 403, 495 389, 525 395
+             C 555 401, 585 429, 615 429
+             C 645 429, 675 414, 705 420
+             C 735 426, 762 455, 790 455
+             C 818 455, 844 437, 870 442
+             C 898 448, 924 466, 950 469"
+          fill="none" stroke="#0284C7" stroke-width="2.4" stroke-linecap="round"/>
+
+    <!-- Vertical Water Boundary Edges -->
+    <line x1="90" y1="345" x2="90" y2="565" stroke="#0284C7" stroke-width="1.2" opacity="0.55"/>
+    <line x1="950" y1="469" x2="950" y2="615" stroke="#0284C7" stroke-width="1.2" opacity="0.55"/>
+    <line x1="1140" y1="355" x2="1140" y2="501" stroke="#0284C7" stroke-width="1.2" opacity="0.45"/>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- LAYER 8: DIMENSION MARKERS & HEAVE (z) MOTION VECTOR                  -->
+  <!-- ===================================================================== -->
+  <g id="dimensions-and-motion">
+    <!-- Heave (z) Double-Headed Vertical Arrow (left of upper guide bar) -->
+    <line x1="604" y1="194" x2="604" y2="246" stroke="#DC2626" stroke-width="2"
+          marker-start="url(#heaveArrowUp)" marker-end="url(#heaveArrowDown)"/>
+    <text x="594" y="224" text-anchor="end" class="heave-txt">Heave (z)</text>
+
+    <!-- Ø 1.0 m Diameter Dimension (below buoy keel, between portal legs) -->
+    <line x1="578" y1="358" x2="578" y2="462" stroke="#475569" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.75"/>
+    <line x1="686" y1="358" x2="686" y2="462" stroke="#475569" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.75"/>
+    <line x1="581" y1="456" x2="683" y2="456" stroke="#334155" stroke-width="1.3"
+          marker-start="url(#dimArrowStart)" marker-end="url(#dimArrowEnd)"/>
+    <text x="632" y="473" text-anchor="middle" class="dim-txt">Ø 1.0 m</text>
+
+    <!-- 0.75 m Draft Vertical Dimension (right of buoy, clear of back leg) -->
+    <line x1="688" y1="352" x2="736" y2="352" stroke="#475569" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.8"/>
+    <line x1="638" y1="428" x2="736" y2="428" stroke="#475569" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.8"/>
+    <line x1="728" y1="355" x2="728" y2="425" stroke="#334155" stroke-width="1.3"
+          marker-start="url(#dimArrowStart)" marker-end="url(#dimArrowEnd)"/>
+    <text x="738" y="394" class="dim-txt">0.75 m draft</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- LAYER 9: INCIDENT WAVES DIRECTION ARROW & ENGINEERING CALLOUTS        -->
+  <!-- ===================================================================== -->
+  <g id="annotations">
+    <!-- 1. Incident Waves Direction Vector Arrow -->
+    <g transform="translate(64, 224) rotate(8.2)" filter="url(#softShadow)">
+      <path d="M 0 8 L 116 8 L 116 -3 L 148 18 L 116 39 L 116 28 L 0 28 Z"
+            fill="url(#waveArrowGrad)" stroke="#0369A1" stroke-width="1.4" stroke-linejoin="round"/>
+      <line x1="12" y1="14" x2="108" y2="14" stroke="#E0F2FE" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/>
+    </g>
+    <text x="62" y="184" class="wave-h">Incident Waves Direction</text>
+    <text x="62" y="201" class="callout-s">Offshore → Nearshore propagation</text>
+
+    <!-- 2. Wave Probe Callout (centered cleanly above ultrasonic sensor) -->
+    <g id="callout-wave-probe">
+      <line x1="391" y1="152" x2="391" y2="213" stroke="#FFFFFF" stroke-width="3.6"/>
+      <line x1="391" y1="152" x2="391" y2="213" stroke="#334155" stroke-width="1.4"/>
+      <circle cx="391" cy="215" r="3.4" fill="#16A34A" stroke="#FFFFFF" stroke-width="1.4"/>
+      <rect x="286" y="106" width="210" height="44" rx="6" fill="#FFFFFF" fill-opacity="0.94" stroke="#CBD5E1" stroke-width="1.1"/>
+      <text x="391" y="124" text-anchor="middle" class="callout-h">Ultrasonic Wave Probe</text>
+      <text x="391" y="141" text-anchor="middle" class="callout-s">Non-contact wave elevation</text>
+    </g>
+
+    <!-- 3. Guide Collar, PTO & Sensors Callout (top-right) -->
+    <g id="callout-collar">
+      <polyline points="776,128 666,128 646,247" fill="none" stroke="#FFFFFF" stroke-width="3.8" stroke-linejoin="round"/>
+      <polyline points="776,128 666,128 646,247" fill="none" stroke="#334155" stroke-width="1.4" stroke-linejoin="round"/>
+      <circle cx="646" cy="249" r="3.6" fill="#0284C7" stroke="#FFFFFF" stroke-width="1.4"/>
+      <rect x="776" y="106" width="292" height="44" rx="6" fill="#FFFFFF" fill-opacity="0.94" stroke="#CBD5E1" stroke-width="1.1"/>
+      <text x="788" y="124" class="callout-h">Guide Collar, PTO &amp; Sensors</text>
+      <text x="788" y="141" class="callout-s">Square heave guide · load cells · encoder</text>
+    </g>
+
+    <!-- 4. Supporting Structure Callout (upper-right) -->
+    <g id="callout-structure">
+      <polyline points="824,196 742,196 708,225" fill="none" stroke="#FFFFFF" stroke-width="3.8" stroke-linejoin="round"/>
+      <polyline points="824,196 742,196 708,225" fill="none" stroke="#334155" stroke-width="1.4" stroke-linejoin="round"/>
+      <circle cx="706" cy="226" r="3.6" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.4"/>
+      <rect x="824" y="174" width="228" height="44" rx="6" fill="#FFFFFF" fill-opacity="0.94" stroke="#CBD5E1" stroke-width="1.1"/>
+      <text x="836" y="192" class="callout-h">Supporting Structure</text>
+      <text x="836" y="209" class="callout-s">Seabed-mounted frame</text>
+    </g>
+
+    <!-- 5. LFAM WEC Model (PA) Callout (mid-right, above nearshore wave) -->
+    <g id="callout-wec">
+      <polyline points="824,264 748,264 676,338" fill="none" stroke="#FFFFFF" stroke-width="3.8" stroke-linejoin="round"/>
+      <polyline points="824,264 748,264 676,338" fill="none" stroke="#334155" stroke-width="1.4" stroke-linejoin="round"/>
+      <circle cx="675" cy="339" r="3.6" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.4"/>
+      <rect x="824" y="242" width="244" height="44" rx="6" fill="#FFFFFF" fill-opacity="0.94" stroke="#CBD5E1" stroke-width="1.1"/>
+      <text x="836" y="260" class="callout-h">LFAM WEC Model (PA)</text>
+      <text x="836" y="277" class="callout-s">Ø 1.0 m · 0.75 m draft · PP GF30</text>
+    </g>
+  </g>
+</svg>

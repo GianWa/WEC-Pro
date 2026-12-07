@@ -1,310 +1,187 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Beyond the Grid – WEC‑Pro</title>
-
-  <!-- Tailwind CSS required for nav.js styling -->
+  <title>Toward a Blue, Local, and Resilient European Energy Future | WEC-Pro — Horizon Europe MSCA</title>
+  <meta name="description" content="European energy security, REPowerEU and RED III targets, Renewable Energy Communities, and how wave energy helps balance wind and solar.">
+  <link rel="canonical" href="https://waveng.eu/context.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="WEC-Pro (Grant 101206509)">
+  <meta property="og:title" content="Toward a Blue, Local, and Resilient European Energy Future | WEC-Pro">
+  <meta property="og:description" content="European energy security, REPowerEU and RED III targets, Renewable Energy Communities, and how wave energy helps balance wind and solar.">
+  <meta property="og:url" content="https://waveng.eu/context.html">
+  <meta property="og:image" content="https://waveng.eu/WEC-Pro_06.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: { colors: { primary: { 600: "#003399", 700: "#003399" } } },
-      },
-    };
-  </script>
-
-  <style>
-    /* Base Reset & Typography */
-    body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background-color: #f4f4f9;
-      color: #333;
-      margin: 0;
-      padding: 0;
-      line-height: 1.6;
-    }
-
-    /* Slight blur under sticky header */
-    .header-blur { 
-      background: rgba(255,255,255,0.9); 
-      backdrop-filter: saturate(120%) blur(6px); 
-    }
-
-    /* Main Container */
-    .container {
-      max-width: 800px;
-      margin: 40px auto;
-      padding: 40px;
-      background-color: #fff;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-      border-radius: 12px;
-    }
-
-    /* Headings — Scoped to .container to override Tailwind Preflight reset */
-    .container h1 {
-      font-size: 2.2em;
-      font-weight: 700;
-      color: #0f172a;
-      margin-bottom: 10px;
-      text-align: center;
-      letter-spacing: -0.5px;
-      line-height: 1.25;
-    }
-    .container .byline {
-      text-align: center;
-      color: #64748b;
-      font-style: italic;
-      margin-bottom: 40px;
-      font-size: 0.95em;
-    }
-    .container h2 {
-      color: #1e293b;
-      font-size: 1.5em;
-      font-weight: 700;
-      margin-top: 40px;
-      margin-bottom: 20px;
-      border-bottom: 2px solid #e2e8f0;
-      padding-bottom: 10px;
-      line-height: 1.35;
-    }
-    .container h3 {
-      color: #334155;
-      font-size: 1.25em;
-      font-weight: 600;
-      margin-top: 30px;
-      margin-bottom: 10px;
-      line-height: 1.4;
-    }
-
-    /* Content Styling */
-    .container p {
-      font-size: 1.05em;
-      margin-bottom: 20px;
-      color: #374151;
-    }
-    .container ol {
-      list-style-type: decimal;
-      margin-bottom: 20px;
-      padding-left: 25px;
-    }
-    .container ul {
-      list-style-type: disc;
-      margin-bottom: 20px;
-      padding-left: 25px;
-    }
-    .container ol li,
-    .container ul li {
-      display: list-item;
-      margin-bottom: 10px;
-      color: #374151;
-    }
-    .container strong {
-      color: #0f172a;
-      font-weight: 700;
-    }
-
-    /* Special Sections */
-    .container .intro-text {
-      font-size: 1.15em;
-      color: #1e293b;
-      border-left: 4px solid #2563eb;
-      padding-left: 20px;
-      margin-bottom: 30px;
-    }
-
-    /* Data Snapshot Box */
-    .container .data-box {
-      background-color: #f0f9ff;
-      border: 1px solid #bae6fd;
-      border-radius: 8px;
-      padding: 25px;
-      margin-top: 40px;
-    }
-    .container .data-box h3 {
-      margin-top: 0;
-      color: #0369a1;
-      font-size: 1.2em;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-    .container .data-box ul {
-      list-style-type: none;
-      padding: 0;
-      margin: 0;
-    }
-    .container .data-box li {
-      padding: 10px 0;
-      border-bottom: 1px solid #e0f2fe;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-    }
-    .container .data-box li:last-child {
-      border-bottom: none;
-    }
-    .container .data-label {
-      font-weight: bold;
-      color: #0c4a6e;
-    }
-
-    /* Footer */
-    .container hr {
-      border: 0;
-      height: 1px;
-      background: #e2e8f0;
-      margin: 50px 0 30px 0;
-    }
-    .container .footer-text {
-      font-size: 0.85em;
-      color: #94a3b8;
-      text-align: center;
-    }
-
-    /* Responsive */
-    @media (max-width: 600px) {
-      .container {
-        margin: 20px 10px;
-        padding: 20px;
-      }
-      .container h1 { font-size: 1.8em; }
-      .container .data-box li { flex-direction: column; }
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
 </head>
-<body class="min-h-screen flex flex-col">
+<body>
+  <div id="site-header"></div>
 
-  <div id="root"></div>
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="site-container">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumbs">
+            <li><a href="./">Home</a></li>
+            <li class="breadcrumbs-sep">/</li>
+            <li>EU Context</li>
+          </ol>
+        </nav>
+        <h1>Toward a Blue, Local, and Resilient European Energy Future</h1>
+        <p class="page-hero-lead">
+          How climate goals, European energy security, and community-owned renewables fit together, and why wave energy can help keep a clean grid steady year-round.
+        </p>
+      </div>
+    </section>
 
-  <!-- React & Babel requirements for the nav component -->
-  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
-  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
-  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <section class="section-block">
+      <div class="site-container max-w-4xl">
+        <article class="bg-white border border-slate-200 rounded-2xl p-6 md:p-10 shadow-sm prose-academic">
+          <div class="highlight-box">
+            <p class="text-slate-900 font-medium text-lg leading-relaxed mb-0">
+              For decades, energy policy focused mostly on one question: how to generate enough power to keep economies growing, often with little regard for long-term limits. Today, the conversation is much broader.
+            </p>
+          </div>
 
-  <!-- External Nav Component -->
-  <script src="nav.js"></script>
+          <p>
+            Countries and communities now have to think about <em>how</em> energy is produced, <em>who</em> owns it, and whether our power systems can stay reliable in a changing climate.
+          </p>
 
-  <script type="text/babel">
-    function App() {
-      return (
-        <div className="min-h-screen flex flex-col">
-          {/* Shared Header from nav.js */}
-          <SiteHeader />
+          <p>
+            Moving to renewable energy has become central to both climate action and Europe&rsquo;s economic and energy security.
+          </p>
 
-          {/* Main Content */}
-          <main className="flex-1">
-            <div className="container">
-              <h1>Toward Blue, Local, and Resilient Europe's Future</h1>
-              <div className="byline"></div>
+          <h2 class="text-2xl font-bold mt-10 mb-4">Two Urgent Priorities: Climate and Energy Security</h2>
+          <p>
+            The scientific picture is clear. According to the IPCC&rsquo;s AR6 Synthesis Report, human-driven warming is already affecting ecosystems and communities worldwide, and staying within the 1.5&ndash;2&deg;C limit requires rapid, deep cuts in emissions. The IEA&rsquo;s World Energy Outlook 2024 shows encouraging progress in the power sector: renewables supplied 30% of global electricity in 2023, while fossil fuels fell to a 50-year low of 60%. Even so, fossil fuels still meet roughly 80% of total global energy demand.
+          </p>
 
-              <div className="intro-text">
-                For decades, the global conversation on energy was dominated by a single metric: capacity. The goal was simply to produce enough power to feed an engine of economic growth that consumed resources without looking back. Today, that narrative has to be shifted.
-              </div>
+          <div class="editorial-media">
+            <img
+              src="waveEEu2.png"
+              alt="European wave energy resource and offshore renewable context"
+              loading="lazy"
+            >
+          </div>
 
-              <p>We are no longer just asking <em>how much</em> energy we can produce, but <em>how</em> we produce it, <em>who</em> owns it, and whether our infrastructure can survive the volatile century ahead.</p>
-              
-              <p>The transition to renewable energy is no longer an optional "green" add-on; it is a prerequisite for survival and the cornerstone of Europe’s new economic and energy security.</p>
+          <p>
+            For Europe, this transition is also a question of energy independence. Recent energy crises have shown how vulnerable the continent is when it relies heavily on imported fuels. Generating more clean power at home is therefore a strategic priority. Under the REPowerEU plan and the revised Renewable Energy Directive (RED III), the EU aims to reach a <strong>42.5% share of renewables by 2030</strong>. Meeting that target would cut energy imports and better protect European households and industries from supply disruptions and price spikes.
+          </p>
 
-              <h2>The Double Bind: Climate Urgency and Energy Security</h2>
-              <p>The context for this shift is stark. The IPCC’s AR6 Synthesis Report confirms that human-driven warming is already triggering widespread impacts. To keep the 1.5–2°C limit within reach, we need rapid, deep emission cuts. While the IEA’s World Energy Outlook 2024 offers a glimmer of hope—renewables generated 30% of global electricity in 2023, while fossil fuels dropped to a 50-year low of 60%—the reality is that fossil fuels still satisfy about 80% of total energy demand.</p>
+          <h2 class="text-2xl font-bold mt-10 mb-4">From Passive Consumers to Energy Communities</h2>
+          <p>
+            Alongside the shift away from fossil fuels, attitudes toward economic growth and finance are changing too. Decision-makers increasingly look beyond short-term output toward long-term resilience and public well-being. A clear example comes from global finance: since July 2023, the World Bank Group has aligned all new operations with the Paris Agreement, signaling that public funding should steer clear of new long-term fossil-fuel commitments.
+          </p>
 
-              <figure style={{ textAlign: 'center', margin: '30px 0' }}>
-                <img 
-                  src="waveEEu2.png" 
-                  alt="Chart showing global electricity generation mix 2023" 
-                  style={{ maxWidth: '100%', height: 'auto', borderRadius: '8px', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }} 
-                />
-                <figcaption style={{ fontSize: '0.9em', color: '#64748b', marginTop: '10px', fontStyle: 'italic' }}>
-                </figcaption>
-              </figure>
+          <p>
+            At the same time, the way electricity systems are organized is changing on the ground. Traditional grids were built around large, distant power stations sending electricity one way to passive customers. Modern clean-energy grids are becoming more decentralized, with power generated closer to where people live and work.
+          </p>
 
-              <p>However, for Europe, the equation is not just environmental; it is geopolitical. The energy crisis has exposed the fragility of relying on external suppliers. Europe’s energy security now depends on aggressive domestic production. The target is clear: under the REPowerEU plan and the revised Renewable Energy Directive (RED III), the EU is aiming for a <strong>42.5% share of renewables by 2030</strong>. This is not merely an environmental target; it is a strategic mechanism to drastically reduce energy imports, insulating the continent from external price shocks and put at risk supplies.</p>
+          <div class="editorial-media">
+            <img
+              src="reCom_0.png"
+              alt="Renewable Energy Communities and decentralized clean energy transition"
+              loading="lazy"
+            >
+          </div>
 
-              <h2>The Social Shift: From "Consumers" to "Communities"</h2>
-              <p>As we pivot away from fossil fuels, we are also witnessing a shift in economic philosophy. We are moving from "growth at all costs" to a model prioritizing well-being and resilience. This is evident in the financial sector, where the World Bank Group aligned all new operations with the Paris Agreement as of July 2023. The signal to the market is unambiguous: public finance must avoid "carbon lock-in."</p>
+          <p>
+            Recent EU rules, including the Clean Energy Package and RED III, formally recognize Renewable Energy Communities (RECs) and Citizen Energy Communities (CECs). This legal framework makes a practical difference for public support. When local residents co-own energy projects and share in the benefits, opposition to nearby installations often gives way to active local backing. Community projects keep economic value in the region, help balance local electricity supply and demand, and ease pressure on power grids as cities grow, with 68% of the world&rsquo;s projected 9.7 billion people expected to live in urban areas by 2050.
+          </p>
 
-              <p>But the most profound change is happening on the ground. The old model of energy was centralized: a massive plant far away sent electrons down a one-way wire to passive consumers. The next iteration must feature a distributed and more egalitarian structure.</p>
+          <h2 class="text-2xl font-bold mt-10 mb-4">Why Wind and Solar Alone Are Not Enough</h2>
+          <p>
+            Solar and wind power have driven most of the growth in renewables so far, and they will remain the backbone of Europe&rsquo;s clean grid. Both, however, vary with the weather: solar output drops at night and in winter, and wind speeds rise and fall. To keep the lights on around the clock without relying heavily on backup fossil-fuel plants, the grid needs complementary renewable sources that help smooth out those gaps.
+          </p>
 
-              <figure style={{ textAlign: 'center', margin: '30px 0' }}>
-                <img 
-                  src="reCom_0.png" 
-                  alt="Chart showing global electricity generation mix 2023" 
-                  style={{ maxWidth: '100%', height: 'auto', borderRadius: '8px', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }} 
-                />
-                <figcaption style={{ fontSize: '0.9em', color: '#64748b', marginTop: '10px', fontStyle: 'italic' }}>
-                </figcaption>
-              </figure>
+          <p>
+            <strong>Marine Renewable Energy (MRE)</strong>, and wave energy in particular, can play that stabilizing role.
+          </p>
 
-              <p>Recent EU legislation, specifically the Clean Energy Package and RED III, has formally recognized Renewable Energy Communities (RECs) and Citizen Energy Communities (CECs). This is a game-changer for social acceptance. When citizens are co-owners of the infrastructure, "Not In My Backyard" (NIMBY) often transforms into "Please In My Backyard" (PIMBY). Community ownership keeps economic value local, stabilizes the grid through demand response, and ensures that the urban boom—with 68% of the world’s 9.7 billion people projected to live in cities by 2050—does not crush our infrastructure.</p>
+          <p>
+            Europe&rsquo;s Offshore Renewable Energy Strategy highlights the ocean as a key part of this broader mix, setting targets of <strong>1 GW of ocean energy by 2030 and 40 GW by 2050</strong>. Adding marine energy helps diversify Europe&rsquo;s power supply so the grid depends less on any single weather pattern.
+          </p>
 
-              <h2>The Strategic Gap: Why Wind and Solar Aren't Enough</h2>
-              <p>If decentralization is the "how," we still need to address the "what." Solar and wind have done the heavy lifting so far, but they face a critical limitation: intermittency. The sun sets, and the wind calms. To build a truly secure 24/7 grid without relying on gas peaker plants, we need a resource that fills the gaps.</p>
-              
-              <p>This is where <strong>Marine Renewable Energy (MRE)</strong> enters the narrative as the critical stabilizer.</p>
-              
-              <p>Europe’s Offshore Renewable Energy Strategy has identified the ocean as the next great frontier, targeting <strong>1 GW of ocean energy by 2030 and 40 GW by 2050</strong>. These aren't just arbitrary numbers; they represent a necessary diversification of our energy portfolio.</p>
+          <h2 class="text-2xl font-bold mt-10 mb-4">The Practical and Economic Case for Wave Energy</h2>
+          <p>Wave energy stands out because of how well it complements wind and solar:</p>
+          <ol class="list-decimal pl-6 space-y-3 text-slate-700 mb-6">
+            <li>
+              <strong class="text-slate-900">Smoother Daily Supply:</strong> Ocean waves are often generated by winds far offshore, so they tend to arrive later and last longer than local gusts. Even after local winds calm down, waves often keep rolling in, helping steady power output over time.
+            </li>
+            <li>
+              <strong class="text-slate-900">Stronger Output in Winter:</strong> Wave energy is typically strongest during the winter months, matching Europe&rsquo;s peak demand for heating and lighting when the grid is under the most strain.
+            </li>
+            <li>
+              <strong class="text-slate-900">Shared Offshore Costs:</strong> Offshore space and infrastructure are expensive. Placing wave energy converters alongside floating wind farms makes it possible to share high-cost assets such as export cables, substations, and maintenance vessels. Sharing these costs can significantly lower the overall cost of generating electricity (LCOE).
+            </li>
+          </ol>
 
-              <h2>The Economic Case for Wave Energy</h2>
-              <p>Why wave energy? The answer lies in complementarity.</p>
-              <ol>
-                <li><strong>Temporal Synergy:</strong> Wave resources often lag wind conditions. When the wind dies down, the waves (which are generated by winds far out at sea) often continue to roll in. This smooths out the peaks and troughs of power generation.</li>
-                <li><strong>Seasonal Matching:</strong> Wave energy is most powerful in the winter months. This perfectly aligns with Europe’s highest electricity demand for heating and lighting, providing security when the grid is most stressed.</li>
-                <li><strong>Cost Reduction through Hybridization:</strong> Considering that the economic reality that ocean space is expensive. By co-locating wave energy converters with floating wind farms, we can share the most capital-intensive assets: the export cables, the substations, and the maintenance vessels. This drastically lowers the Levelized Cost of Energy (LCOE).</li>
-              </ol>
-              
-              <figure style={{ textAlign: 'center', margin: '30px 0' }}>
-                <img 
-                  src="seaEc.png" 
-                  alt="Chart showing global electricity generation mix 2023" 
-                  style={{ maxWidth: '100%', height: 'auto', borderRadius: '8px', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }} 
-                />
-                <figcaption style={{ fontSize: '0.9em', color: '#64748b', marginTop: '10px', fontStyle: 'italic' }}>
-                </figcaption>
-              </figure>
+          <div class="editorial-media">
+            <img
+              src="seaEC.png"
+              alt="Blue economy, offshore hybridization, and European ocean energy pipeline"
+              loading="lazy"
+            >
+          </div>
 
-              <p>The market is responding. According to Ocean Energy Europe’s 2024 <em>Stats & Trends</em>, there is currently a 165 MW pipeline of pre-commercial projects across 15 farms. Private investment is rising as the technology graduates from "experimental" to "bankable".</p>
+          <p>
+            Industry momentum is steadily growing. According to Ocean Energy Europe&rsquo;s 2024 <em>Stats &amp; Trends</em> report, Europe currently has a 165 MW pipeline of pre-commercial wave energy projects across 15 farms, with private investment picking up as devices move beyond early experiments toward commercial readiness.
+          </p>
 
-              <h2>The WEC-Pro Vision: A Resilient, Blue Future</h2>
-              <p>At WEC-Pro, we view wave energy not as a competitor to wind or solar, but as the partner that makes the whole system viable. Our priorities for 2025–2030 focus on scaling pilots to pre-commercial arrays (10–30 MW) and proving the survivability and control systems necessary for the harsh marine environment.</p>
-              <p>But technology is only half the battle. We are equally committed to the social dimension. By aligning our deployment models with EU REC/CEC frameworks, we aim to ensure that coastal communities are not just onlookers to the blue economy, but shareholders in it.</p>
-              <p>The transition is flowing from the mountains to the sea. By integrating the predictability of waves with the scale of wind, and backing it with community ownership, we are not just reducing carbon; we are building a European energy system that is secure, sovereign, and sustainable for the long haul.</p>
+          <h2 class="text-2xl font-bold mt-10 mb-4">The WEC-Pro Vision: Supporting a Resilient Blue Future</h2>
+          <p>
+            Within this broader transition, wave energy works best as a partner to wind and solar, making the overall renewable system more reliable. Across Europe, the sector&rsquo;s main priorities for 2025&ndash;2030 are scaling pilot devices up to pre-commercial arrays (10&ndash;30 MW) and proving that control systems and structures can withstand harsh marine conditions.
+          </p>
+          <p>
+            WEC-Pro supports this progress at a crucial earlier step: helping lower the high design, manufacturing, and prototyping costs that have slowed wave energy development. By combining Large-Scale Additive Manufacturing (3D printing) with open-source optimization tools, the project aims to make testing and improving new wave energy converters faster and more affordable.
+          </p>
+          <p>
+            Building better devices also goes hand in hand with local engagement. As ocean energy matures alongside EU Renewable and Citizen Energy Community frameworks, coastal towns and islands have the opportunity to take an active part in the blue economy and share in its benefits. Bringing together predictable wave power, large-scale offshore wind, and local community involvement points toward a cleaner, more secure European energy system built to last.
+          </p>
 
-              <div className="data-box">
-                <h3>Key Data Snapshot</h3>
-                <ul>
-                  <li>
-                    <span className="data-label">Demographics</span>
-                    <span>Global population 9.7 billion by 2050; 68% urbanized</span>
-                  </li>
-                  <li>
-                    <span className="data-label">Current Mix</span>
-                    <span>Renewables hit ~30% of global electricity in 2023</span>
-                  </li>
-                  <li>
-                    <span className="data-label">EU Targets</span>
-                    <span>42.5% Renewable Energy by 2030; 40 GW ocean energy by 2050</span>
-                  </li>
-                  <li>
-                    <span className="data-label">Pipeline</span>
-                    <span>165 MW of ocean energy projects in European waters</span>
-                  </li>
-                </ul>
-              </div>
-
-              <hr />
-              <p className="footer-text">Developed by <strong>Gianmaria Giannini</strong>, updated in 2026 to reflect current science, policy and market developments.</p>
+          <div class="data-snapshot mt-10">
+            <div class="data-snapshot-header">
+              <h3 class="text-base font-bold text-slate-900 m-0 uppercase tracking-wide">Key Data Snapshot</h3>
+              <span class="tag-pill">Scientific &amp; Policy Context</span>
             </div>
-          </main>
-        </div>
-      );
-    }
+            <div class="overflow-x-auto">
+              <table class="tech-table">
+                <tbody>
+                  <tr>
+                    <td><strong>Demographics</strong></td>
+                    <td>Projected global population of 9.7 billion by 2050, with 68% living in cities</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Current Mix</strong></td>
+                    <td>Renewables reached ~30% of global electricity in 2023</td>
+                  </tr>
+                  <tr>
+                    <td><strong>EU Targets</strong></td>
+                    <td>42.5% renewable energy by 2030; 1 GW ocean energy by 2030 and 40 GW by 2050</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Pipeline</strong></td>
+                    <td>165 MW of pre-commercial wave energy projects across 15 European farms</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
 
-    const root = ReactDOM.createRoot(document.getElementById("root"));
-    root.render(<App />);
-  </script>
+          <hr class="my-8 border-slate-200">
+          <p class="text-sm text-slate-500 text-center mb-0">
+            Developed by <strong>Gianmaria Giannini</strong>, updated in 2026 to reflect current science, policy and market developments.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
 </body>
 </html>
-
-```
