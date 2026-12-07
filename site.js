@@ -465,11 +465,7 @@
 
       ctx.clearRect(0, 0, width, height);
 
-      var skyGrad = ctx.createLinearGradient(0, 0, 0, height);
-      skyGrad.addColorStop(0, '#f4f9ff');
-      skyGrad.addColorStop(0.5, '#e6f3fe');
-      skyGrad.addColorStop(1, '#d6eafc');
-      ctx.fillStyle = skyGrad;
+      ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, width, height);
 
       var step = width > 900 ? 8 : 6;
